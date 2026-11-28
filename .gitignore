@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+node_modules/
+
+# Local push/PR tooling (never committed)
+.pr/
+.push-payloads/
+
+# Attachment storage (runtime data, never committed)
+backend/uploads/
