@@ -114,6 +114,41 @@ def channel_secret() -> str | None:
     return os.environ.get("HUB_CHANNEL_SECRET") or None
 
 
+# ------------------------------------------------------------- Stripe billing
+# Billing plumbing only: the env slots exist so the owner's key/price can be
+# pasted in later. No price is stamped in code — STRIPE_PRICE_ID stays empty
+# until the owner names what the hub charges. While any slot is unset the
+# billing endpoints answer honestly with a not_configured response instead
+# of failing or faking success (see routers/billing.py).
+
+def stripe_secret_key() -> str | None:
+    return os.environ.get("STRIPE_SECRET_KEY") or None
+
+
+def stripe_webhook_secret() -> str | None:
+    return os.environ.get("STRIPE_WEBHOOK_SECRET") or None
+
+
+def stripe_price_id() -> str | None:
+    """The Stripe price the hub charges. Empty until the owner stamps one."""
+    return os.environ.get("STRIPE_PRICE_ID") or None
+
+
+def stripe_checkout_mode() -> str:
+    """Checkout session mode: 'subscription' (default) or 'payment'."""
+    mode = os.environ.get("STRIPE_CHECKOUT_MODE", "subscription").strip().lower()
+    return mode if mode in ("subscription", "payment") else "subscription"
+
+
+def stripe_configured() -> bool:
+    """True only when checkout can actually run: secret key AND a price."""
+    return bool(stripe_secret_key() and stripe_price_id())
+
+
+def stripe_webhook_configured() -> bool:
+    return bool(stripe_webhook_secret())
+
+
 def upload_dir() -> str:
     return os.environ.get("HUB_UPLOAD_DIR", "")
 

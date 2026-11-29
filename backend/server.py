@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 
 import db as db_module
 from lib import config, pii
-from routers import archive, attachments, auth, channels, operator, sync, tenants
+from routers import archive, attachments, auth, billing, channels, operator, sync, tenants
 from routers import widget
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -135,6 +135,7 @@ app.include_router(archive.router)
 app.include_router(channels.router)
 app.include_router(sync.router)
 app.include_router(attachments.router)
+app.include_router(billing.router)
 
 
 # ------------------------------------------------------- v2: SLA scheduler

@@ -188,6 +188,10 @@ All secrets come from the environment only. Every provider key is optional
 | `HUB_SLA_SWEEP_SECONDS` | `60` | SLA scheduler interval; `HUB_SCHEDULER=off` disables the in-app scheduler |
 | `HUB_AI_COST_OPENAI_PER_1K`, `HUB_AI_COST_GEMINI_PER_1K` | `0.0006` / `0.0003` | Estimated AI cost per 1k tokens (reporting only) |
 | `HUB_QUALITY_THRESHOLD` | `70` | Quality scores below this queue for operator review |
+| `STRIPE_SECRET_KEY` | — | Enables Stripe checkout (`POST /api/billing/checkout`); unset → honest `stripe_not_configured` 503 |
+| `STRIPE_WEBHOOK_SECRET` | — | Verifies `POST /api/billing/webhook` signatures; unset → `webhook_not_configured` 503 |
+| `STRIPE_PRICE_ID` | — | The price checkout charges. **Empty — no price has been stamped for the hub yet**; unset → `stripe_price_not_configured` 503 |
+| `STRIPE_CHECKOUT_MODE` | `subscription` | Checkout session mode (`subscription` or `payment`) |
 
 ## Embedding the widget in a product
 

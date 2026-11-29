@@ -49,6 +49,8 @@ crash.
 | `SMTP_HOST` + `SMTP_FROM` (plus `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_TLS`) | Outbound email is **queued in the outbox** collection instead of sent; operators can see exactly what would have gone out. |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | SMS is **queued in the outbox** instead of sent, and inbound Twilio signature verification is not enforced. |
 | `HUB_CHANNEL_SECRET` | Optional shared secret for the email/voice channel webhooks (alternative to per-tenant secret keys). |
+| `STRIPE_SECRET_KEY` + `STRIPE_PRICE_ID` | Billing plumbing is built but **no price is stamped for the hub yet**: with either unset, `POST /api/billing/checkout` answers an honest 503 (`stripe_not_configured` / `stripe_price_not_configured`) and `GET /api/billing/status` reports `not_configured`. Set both only once the owner names what the hub charges. |
+| `STRIPE_WEBHOOK_SECRET` | Without it, `POST /api/billing/webhook` answers 503 `webhook_not_configured`; with it, webhook signatures are verified over the raw body and verified events are recorded once in `stripe_events`. |
 
 ## Tuning (safe defaults in code)
 
